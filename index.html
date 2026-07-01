@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Manual de alimentación y recetas del Método SET - Reinicio de 21 Días y Cambio de Hábitos.">
+  <meta name="theme-color" content="#4a5d4e">
+  <title>Alimentación Sana - Método SET</title>
+  
+  <!-- PWA Support -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation (Desktop Sticky Header) -->
+  <header class="desktop-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-emoji">🌱</span>
+        <span class="logo-text">Método SET</span>
+      </div>
+      <nav class="desktop-nav">
+        <button class="nav-btn active" data-tab="tab-reinicio">Reinicio 21 Días</button>
+        <button class="nav-btn" data-tab="tab-habitos">Hábitos Alimenticios</button>
+      </nav>
+      <div class="header-actions">
+        <button id="install-btn" class="install-btn" style="display: none;">Instalar App</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Header (Only visible on Mobile/Tablet) -->
+  <header class="mobile-header">
+    <span class="mobile-logo">🌱 Método SET</span>
+    <button id="mobile-install-btn" class="install-btn icon-only-btn" style="display: none;" title="Instalar App">📲</button>
+  </header>
+
+  <!-- App Hero Banner -->
+  <div class="hero-banner">
+    <picture>
+      <source srcset="./assets/banner-desktop.webp" media="(min-width: 1024px)">
+      <img src="./assets/banner-mobile.webp" alt="Alimentación Saludable Método SET" class="hero-img" loading="eager">
+    </picture>
+    <div class="hero-overlay">
+      <h1>Restaurando la salud desde el intestino</h1>
+      <p class="hero-subtitle">Tu guía práctica interactiva de menús y recetas base</p>
+    </div>
+  </div>
+
+  <main class="main-content">
+    
+    <!-- ================= PESTAÑA: REINICIO 21 DIAS ================= -->
+    <section id="tab-reinicio" class="tab-content active">
+      
+      <!-- sub-pestañas para Reinicio 21 días -->
+      <div class="sub-nav-container">
+        <div class="sub-nav">
+          <button class="sub-nav-btn active" data-subtab="subtab-calendario">Calendario 21 Días</button>
+          <button class="sub-nav-btn" data-subtab="subtab-bases">Preparaciones Base</button>
+          <button class="sub-nav-btn" data-subtab="subtab-compras">Lista de Compras</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: CALENDARIO DE 21 DIAS -->
+      <div id="subtab-calendario" class="subtab-content active">
+        <div class="intro-box">
+          <h2>Reinicio tu Alimentación en 21 Días</h2>
+          <p>Un plan progresivo diseñado para simplificar la carga mental diaria y desinflamar tu intestino. Selecciona cualquier día para ver tu menú detallado.</p>
+        </div>
+        
+        <!-- Contenedores de Semanas -->
+        <div class="semana-section" id="semana-1-container">
+          <h3 class="semana-title">Semana 1: Simplificar (Días 1 - 7)</h3>
+          <p class="semana-desc">Foco en comidas súper básicas y repetitivas para reducir decisiones y digestiones complejas.</p>
+          <div class="days-grid" id="grid-semana-1"></div>
+        </div>
+
+        <div class="semana-section" id="semana-2-container">
+          <h3 class="semana-title">Semana 2: Estabilizar (Días 8 - 14)</h3>
+          <p class="semana-desc">Mantenemos la estructura e introducimos variaciones controladas (pescado, brócoli, espinaca).</p>
+          <div class="days-grid" id="grid-semana-2"></div>
+        </div>
+
+        <div class="semana-section" id="semana-3-container">
+          <h3 class="semana-title">Semana 3: Consolidar (Días 15 - 21)</h3>
+          <p class="semana-desc">Generamos fluidez y autonomía para que empieces a decidir por tu cuenta con la estructura aprendida.</p>
+          <div class="days-grid" id="grid-semana-3"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PREPARACIONES BASE -->
+      <div id="subtab-bases" class="subtab-content">
+        <div class="intro-box">
+          <h2>Las 5 Preparaciones Base Terapéuticas</h2>
+          <p>Estas recetas son el núcleo del protocolo SET. Prepararlas en lotes semanales te ahorrará tiempo y dará soporte a la reparación de tu epitelio intestinal.</p>
+        </div>
+        <div class="recipes-grid" id="recipes-base-container"></div>
+      </div>
+
+      <!-- SUB-TAB: LISTA DE COMPRAS -->
+      <div id="subtab-compras" class="subtab-content">
+        <div class="intro-box">
+          <h2>Lista de Compras Semanal</h2>
+          <p>Elige tu semana activa y marca los ingredientes que vayas consiguiendo. Se guardan en tu celular.</p>
+        </div>
+        
+        <div class="compras-tabs">
+          <button class="compras-tab-btn active" data-compras="compras-sem1">Semana 1</button>
+          <button class="compras-tab-btn" data-compras="compras-sem2">Semana 2</button>
+          <button class="compras-tab-btn" data-compras="compras-sem3">Semana 3</button>
+        </div>
+
+        <div class="compras-lists-container">
+          <!-- Semana 1 -->
+          <div id="compras-sem1" class="compras-list-content active">
+            <div class="compras-grid">
+              <div class="compras-category">
+                <h4>🥩 Proteínas (Elegí 2 o 3 para iniciar)</h4>
+                <ul id="list-compras-sem1-proteinas"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🥦 Verduras (Bases digestivas cocidas)</h4>
+                <ul id="list-compras-sem1-verduras"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🛡️ Bases Imprescindibles</h4>
+                <ul id="list-compras-sem1-bases"></ul>
+              </div>
+            </div>
+          </div>
+          <!-- Semana 2 -->
+          <div id="compras-sem2" class="compras-list-content">
+            <div class="compras-grid">
+              <div class="compras-category">
+                <h4>🥩 Proteínas (Base + ampliación)</h4>
+                <ul id="list-compras-sem2-proteinas"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🥦 Verduras (Rotación y ampliación)</h4>
+                <ul id="list-compras-sem2-verduras"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🛡️ Fermentados y Grasas</h4>
+                <ul id="list-compras-sem2-bases"></ul>
+              </div>
+            </div>
+          </div>
+          <!-- Semana 3 -->
+          <div id="compras-sem3" class="compras-list-content">
+            <div class="compras-grid">
+              <div class="compras-category">
+                <h4>🥩 Proteínas (Rotación total)</h4>
+                <ul id="list-compras-sem3-proteinas"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🥦 Verduras (Consolidación)</h4>
+                <ul id="list-compras-sem3-verduras"></ul>
+              </div>
+              <div class="compras-category">
+                <h4>🛡️ Elementos Flexibles</h4>
+                <ul id="list-compras-sem3-bases"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= PESTAÑA: CAMBIO DE HABITOS ================= -->
+    <section id="tab-habitos" class="tab-content">
+      
+      <!-- sub-pestañas para Cambio de Hábitos -->
+      <div class="sub-nav-container">
+        <div class="sub-nav">
+          <button class="sub-nav-btn active" data-subtab="subtab-principios">Principios SET</button>
+          <button class="sub-nav-btn" data-subtab="subtab-etapas">Las 6 Etapas</button>
+          <button class="sub-nav-btn" data-subtab="subtab-buscador">Buscador Alimentos</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PRINCIPIOS SET -->
+      <div id="subtab-principios" class="subtab-content active">
+        <div class="intro-box">
+          <h2>El Método SET: Sanar el Terreno desde la Raíz</h2>
+          <p>La medicina tradicional suele tratar los síntomas de manera aislada. El marco SET propone que enfermedades autoinmunes, neurológicas, conductuales (TDAH, autismo) y digestivas comparten una misma raíz desequilibrada: el intestino.</p>
+        </div>
+        
+        <div class="principles-container" id="principles-cards-container"></div>
+      </div>
+
+      <!-- SUB-TAB: LAS 6 ETAPAS DE INTRODUCCION -->
+      <div id="subtab-etapas" class="subtab-content">
+        <div class="intro-box">
+          <h2>La Dieta de Introducción</h2>
+          <p>Un protocolo progresivo de seis etapas diseñado para detener la fermentación excesiva, desinflamar el epitelio y repoblar gradualmente tu microbioma. <strong>El avance lo dicta tu tolerancia individual, no el calendario.</strong></p>
+        </div>
+        
+        <!-- Timeline vertical en móvil, adaptada a horizontal en desktop -->
+        <div class="timeline" id="etapas-timeline-container"></div>
+      </div>
+
+      <!-- SUB-TAB: BUSCADOR DE ALIMENTOS PERMITIDOS / PROHIBIDOS -->
+      <div id="subtab-buscador" class="subtab-content">
+        <div class="intro-box">
+          <h2>Buscador de Alimentos</h2>
+          <p>Consulta rápidamente qué alimentos están permitidos, cuáles debes evitar, o desde qué etapa de la dieta de introducción se habilitan.</p>
+        </div>
+
+        <div class="search-box-container">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="food-search-input" placeholder="Buscar alimento (ej. palta, trigo, pollo...)" aria-label="Buscar alimento">
+            <button id="clear-search-btn" class="clear-search-btn" style="display: none;">✕</button>
+          </div>
+          
+          <div class="search-filters">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="permitido">✅ Permitidos</button>
+            <button class="filter-btn" data-filter="segun-etapa">🟡 Según Etapa</button>
+            <button class="filter-btn" data-filter="prohibido">❌ Prohibidos</button>
+          </div>
+        </div>
+
+        <!-- Resultados de la búsqueda -->
+        <div class="food-results-grid" id="food-results-container"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Reusable Modal (for detailed day cards & recipes) -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" style="display: none;">
+    <div class="modal-container">
+      <header class="modal-header">
+        <h3 id="modal-title">Título del Modal</h3>
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Cerrar modal">✕</button>
+      </header>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Dynamic content goes here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Bar (Bottom Navigation) -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" data-tab="tab-reinicio">
+      <span class="nav-icon">📅</span>
+      <span class="nav-text">Reinicio 21</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="tab-habitos">
+      <span class="nav-icon">🌿</span>
+      <span class="nav-text">Hábitos</span>
+    </button>
+  </nav>
+
+  <!-- Footer with Legal Disclaimer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>© 2026 Alimentación Sana - Método SET. Uso personal y educativo.</p>
+      <p class="disclaimer">⚠️ <strong>Aviso Importante:</strong> El contenido de esta aplicación se basa en los libros "Sanar el terreno desde la raíz" y "Reinicia tu alimentación en 21 días" del Método SET. Esta guía interactiva es una herramienta de apoyo y no reemplaza el diagnóstico, consejo o tratamiento médico profesional.</p>
+    </div>
+  </footer>
+
+  <!-- Data and Application Logic Scripts -->
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

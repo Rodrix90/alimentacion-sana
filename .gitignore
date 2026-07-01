@@ -1,0 +1,11 @@
+# Temp files
+*_raw.txt
+*.json
+!manifest.json
+pdf_survey.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
