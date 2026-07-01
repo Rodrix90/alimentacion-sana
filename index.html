@@ -31,6 +31,7 @@
       <nav class="desktop-nav">
         <button class="nav-btn active" data-tab="tab-reinicio">Reinicio 21 Días</button>
         <button class="nav-btn" data-tab="tab-habitos">Hábitos Alimenticios</button>
+        <button class="nav-btn" data-tab="tab-glosario">Glosario</button>
       </nav>
       <div class="header-actions">
         <button id="install-btn" class="install-btn" style="display: none;">Instalar App</button>
@@ -237,6 +238,33 @@
 
     </section>
 
+    <!-- ================= PESTAÑA: GLOSARIO ================= -->
+    <section id="tab-glosario" class="tab-content">
+      <div class="intro-box">
+        <h2>Glosario de Términos</h2>
+        <p>Definiciones de los conceptos clave, técnicas y preparaciones base del Método SET explicados en ambos libros.</p>
+      </div>
+
+      <div class="search-box-container">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="glosario-search-input" placeholder="Buscar término..." autocomplete="off" aria-label="Buscar término">
+          <button id="glosario-clear-btn" class="clear-search-btn" style="display: none;">✕</button>
+        </div>
+        
+        <div class="search-filters">
+          <button class="glosario-filter-btn active" data-filter="todos">Todos</button>
+          <button class="glosario-filter-btn" data-filter="concepto">📖 Conceptos</button>
+          <button class="glosario-filter-btn" data-filter="preparacion">🍲 Preparaciones</button>
+          <button class="glosario-filter-btn" data-filter="tecnica">🧪 Técnicas</button>
+          <button class="glosario-filter-btn" data-filter="ingrediente">🥦 Ingredientes</button>
+        </div>
+      </div>
+
+      <!-- Contenedor de resultados del glosario -->
+      <div class="food-results-grid" id="glosario-lista"></div>
+    </section>
+
   </main>
 
   <!-- Reusable Modal (for detailed day cards & recipes) -->
@@ -261,6 +289,10 @@
     <button class="mobile-nav-btn" data-tab="tab-habitos">
       <span class="nav-icon">🌿</span>
       <span class="nav-text">Hábitos</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="tab-glosario">
+      <span class="nav-icon">📖</span>
+      <span class="nav-text">Glosario</span>
     </button>
   </nav>
 

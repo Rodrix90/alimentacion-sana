@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPrinciples();
   initStages();
   initSearch();
+  initGlosario();
   initPWAInstall();
   initModal();
 });
@@ -61,6 +62,54 @@ function validateSchemaIntegrity() {
     } else {
       if (a.desdeEtapa !== undefined && a.desdeEtapa !== null) {
         errors.push(`Alimento '${nombre}': estado es '${a.estado}' pero se incluyó 'desdeEtapa' (${a.desdeEtapa}). Éste campo sólo debe existir en alimentos con estado 'segun-etapa'.`);
+      }
+    }
+  });
+
+  const glosario = DATA.glosario || [];
+  const ids = new Set();
+  const recetasBaseIds = new Set((DATA.recetasBase || []).map(r => r.id));
+  
+  glosario.forEach((item, i) => {
+    const term = item.termino || `glosario_indice_${i}`;
+    
+    // Check keys spelling
+    Object.keys(item).forEach(key => {
+      if (!/^[a-zA-Z0-9_]+$/.test(key)) {
+        errors.push(`Glosario '${term}': la clave '${key}' contiene caracteres inválidos o acentos.`);
+      }
+    });
+
+    if (!item.id || !item.termino || !item.aliases || !item.categoria || !item.definicion) {
+      errors.push(`Glosario '${term}': faltan claves requeridas (id, termino, aliases, categoria, definicion).`);
+      return;
+    }
+
+    if (ids.has(item.id)) {
+      errors.push(`Glosario '${term}': el ID '${item.id}' está duplicado.`);
+    }
+    ids.add(item.id);
+
+    if (!["concepto", "preparacion", "tecnica", "ingrediente"].includes(item.categoria)) {
+      errors.push(`Glosario '${term}': la categoría '${item.categoria}' es inválida.`);
+    }
+
+    if (item.verMas) {
+      const { tipo, ref } = item.verMas;
+      if (!tipo || ref === undefined) {
+        errors.push(`Glosario '${term}': 'verMas' debe contener 'tipo' y 'ref'.`);
+      } else {
+        if (tipo === "receta") {
+          if (!recetasBaseIds.has(ref)) {
+            errors.push(`Glosario '${term}': 'verMas' hace referencia a una receta inexistente con ID '${ref}'.`);
+          }
+        } else if (tipo === "etapa") {
+          if (typeof ref !== "number" || ref < 1 || ref > 6) {
+            errors.push(`Glosario '${term}': 'verMas' hace referencia a una etapa inválida (${ref}). Debe ser un entero 1-6.`);
+          }
+        } else {
+          errors.push(`Glosario '${term}': 'verMas.tipo' debe ser 'receta' o 'etapa', valor actual: '${tipo}'.`);
+        }
       }
     }
   });
@@ -755,4 +804,214 @@ function showModal(title, contentHtml) {
   // Focus close button inside modal
   const closeBtn = document.getElementById("modal-close-btn");
   if (closeBtn) closeBtn.focus();
+}
+
+/**
+ * ==========================================================================
+ * GLOSARIO DE TÉRMINOS INTERACTIVO
+ * ==========================================================================
+ */
+function initGlosario() {
+  const searchInput = document.getElementById("glosario-search-input");
+  const clearBtn = document.getElementById("glosario-clear-btn");
+  const filterBtns = document.querySelectorAll(".glosario-filter-btn");
+  const glosarioContainer = document.getElementById("glosario-lista");
+
+  if (!glosarioContainer || !DATA || !DATA.glosario) return;
+
+  let currentFilter = "todos";
+  let searchQuery = "";
+  let debounceTimer;
+
+  // Render glossary cards
+  const renderGlosario = () => {
+    glosarioContainer.innerHTML = "";
+
+    // Normalize accents and casing
+    const norm = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const queryNormalized = norm(searchQuery);
+
+    // Filter items alphabetically by termino
+    const sortedGlosario = [...DATA.glosario].sort((a, b) => a.termino.localeCompare(b.termino));
+
+    const filtered = sortedGlosario.filter(item => {
+      // 1. Filter by category
+      if (currentFilter !== "todos" && item.categoria !== currentFilter) {
+        return false;
+      }
+
+      // 2. Filter by search text (termino, aliases, definicion)
+      if (queryNormalized !== "") {
+        const matchTermino = norm(item.termino).includes(queryNormalized);
+        const matchAliases = item.aliases.some(alias => norm(alias).includes(queryNormalized));
+        const matchDefinicion = norm(item.definicion).includes(queryNormalized);
+        return matchTermino || matchAliases || matchDefinicion;
+      }
+
+      return true;
+    });
+
+    // Check empty state
+    if (filtered.length === 0) {
+      glosarioContainer.innerHTML = `
+        <div class="empty-state-box" style="grid-column: 1 / -1; padding: 2.5rem 1.5rem; text-align: center; border-left: 4px solid var(--color-error); background-color: var(--color-bg-alt); border-radius: 8px;">
+          <p style="font-size: 1.1rem; color: var(--color-text-main); font-weight: 500; margin: 0;">No se encontró «${searchQuery}». Probá con otra palabra.</p>
+        </div>
+      `;
+      return;
+    }
+
+    // Render items
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "food-result-card glosario-card";
+
+      // Category styling map
+      const categoryNames = {
+        concepto: "📖 Concepto",
+        preparacion: "🍲 Preparación",
+        tecnica: "🧪 Técnica",
+        ingrediente: "🥦 Ingrediente"
+      };
+
+      const badgeText = categoryNames[item.categoria] || item.categoria;
+
+      let actionHtml = "";
+      if (item.verMas) {
+        const { tipo, ref } = item.verMas;
+        if (tipo === "receta") {
+          actionHtml = `<button class="glosario-action-btn" data-action="receta" data-ref="${ref}">Ver receta paso a paso ➔</button>`;
+        } else if (tipo === "etapa") {
+          actionHtml = `<button class="glosario-action-btn" data-action="etapa" data-ref="${ref}">Ver Etapa ${ref} ➔</button>`;
+        }
+      }
+
+      card.innerHTML = `
+        <div class="food-result-header">
+          <span class="food-name">${item.termino}</span>
+          <span class="food-badge ${item.categoria}">${badgeText}</span>
+        </div>
+        ${item.aliases && item.aliases.length > 0 ? `<div class="food-aliases">Variantes: ${item.aliases.join(", ")}</div>` : ""}
+        <div class="food-desc">${item.definicion}</div>
+        ${actionHtml ? `<div class="glosario-action-wrapper" style="margin-top: 1rem;">${actionHtml}</div>` : ""}
+      `;
+
+      // Connect button events
+      const actionBtn = card.querySelector(".glosario-action-btn");
+      if (actionBtn) {
+        actionBtn.addEventListener("click", () => {
+          const action = actionBtn.getAttribute("data-action");
+          const ref = actionBtn.getAttribute("data-ref");
+
+          if (action === "receta") {
+            const baseRecipe = DATA.recetasBase.find(r => r.id === ref);
+            if (baseRecipe) {
+              openRecipeDetailModal(baseRecipe);
+            }
+          } else if (action === "etapa") {
+            navigateToEtapa(parseInt(ref, 10));
+          }
+        });
+      }
+
+      glosarioContainer.appendChild(card);
+    });
+  };
+
+  // Debounced search logic (~150ms)
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        clearBtn.style.display = "block";
+      } else {
+        clearBtn.style.display = "none";
+      }
+
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        renderGlosario();
+      }, 150);
+    });
+  }
+
+  // Clear search handler
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearBtn.style.display = "none";
+      renderGlosario();
+      searchInput.focus();
+    });
+  }
+
+  // Category filter chips handler
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.getAttribute("data-filter");
+      renderGlosario();
+    });
+  });
+
+  // Navigation connector to direct stage
+  const navigateToEtapa = (stageNum) => {
+    // 1. Switch main tab to Hábitos Alimenticios
+    const targetTab = "tab-habitos";
+    document.querySelectorAll("[data-tab]").forEach(el => {
+      if (el.getAttribute("data-tab") === targetTab) {
+        el.classList.add("active");
+      } else {
+        el.classList.remove("active");
+      }
+    });
+
+    document.querySelectorAll(".tab-content").forEach(section => {
+      if (section.id === targetTab) {
+        section.classList.add("active");
+      } else {
+        section.classList.remove("active");
+      }
+    });
+
+    // 2. Switch subtab to "Las 6 Etapas"
+    const targetSubTab = "subtab-etapas";
+    document.querySelectorAll(`#${targetTab} .sub-nav-btn`).forEach(el => {
+      if (el.getAttribute("data-subtab") === targetSubTab) {
+        el.classList.add("active");
+      } else {
+        el.classList.remove("active");
+      }
+    });
+
+    document.querySelectorAll(`#${targetTab} .subtab-content`).forEach(content => {
+      if (content.id === targetSubTab) {
+        content.classList.add("active");
+      } else {
+        content.classList.remove("active");
+      }
+    });
+
+    // 3. Find specific stage item (timeline-item) and scroll to it
+    setTimeout(() => {
+      const timelineContainer = document.getElementById("etapas-timeline-container");
+      if (timelineContainer && timelineContainer.children[stageNum - 1]) {
+        const stageEl = timelineContainer.children[stageNum - 1];
+        stageEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Add visual flash highlight
+        stageEl.style.transition = "background-color 0.4s ease";
+        stageEl.style.backgroundColor = "var(--color-accent-soft)";
+        
+        setTimeout(() => {
+          stageEl.style.backgroundColor = "";
+        }, 1200);
+      }
+    }, 100);
+  };
+
+  // Initial render
+  renderGlosario();
 }

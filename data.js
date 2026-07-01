@@ -1609,5 +1609,171 @@ const DATA = {
       "desdeEtapa": 6,
       "notas": "Lácteo fermentado largo terapéutico. Probar con cautela."
     }
+  ],
+  "glosario": [
+    {
+      "id": "caldo-huesos",
+      "termino": "Caldo de huesos",
+      "aliases": [
+        "caldo de hueso",
+        "caldo restaurador"
+      ],
+      "categoria": "preparacion",
+      "definicion": "Caldo casero de cocción lenta y fuego mínimo que extrae el colágeno y minerales de los huesos, aportando nutrientes clave que ayudan a reparar la mucosa intestinal.",
+      "verMas": {
+        "tipo": "receta",
+        "ref": "caldo-huesos"
+      }
+    },
+    {
+      "id": "ghee",
+      "termino": "Ghee",
+      "aliases": [
+        "manteca clarificada",
+        "mantequilla clarificada"
+      ],
+      "categoria": "preparacion",
+      "definicion": "Manteca pura sin agua, lactosa ni caseína. Rica en ácido butírico que nutre las células del colon y resiste altas temperaturas sin oxidarse.",
+      "verMas": {
+        "tipo": "receta",
+        "ref": "ghee"
+      }
+    },
+    {
+      "id": "chucrut",
+      "termino": "Chucrut",
+      "aliases": [
+        "repollo fermentado"
+      ],
+      "categoria": "preparacion",
+      "definicion": "Repollo fermentado mediante bacterias lácticas (Lactobacillus) y sal marina. Fuente rica y económica de probióticos vivos y enzimas digestivas.",
+      "verMas": {
+        "tipo": "receta",
+        "ref": "chucrut"
+      }
+    },
+    {
+      "id": "yogur-24h",
+      "termino": "Yogur de 24 horas",
+      "aliases": [
+        "yogur fermentado largo"
+      ],
+      "categoria": "preparacion",
+      "definicion": "Yogur natural fermentado por 24 horas a temperatura constante, logrando que las bacterias consuman casi la totalidad de la lactosa.",
+      "verMas": {
+        "tipo": "receta",
+        "ref": "yogur-24h"
+      }
+    },
+    {
+      "id": "activacion-frutos",
+      "termino": "Activar frutos secos",
+      "aliases": [
+        "remojo",
+        "activar semillas"
+      ],
+      "categoria": "tecnica",
+      "definicion": "Proceso de remojo en agua con sal que inactiva el ácido fítico de los frutos secos y semillas crudas, haciéndolos más digestibles y liberando sus nutrientes.",
+      "verMas": {
+        "tipo": "receta",
+        "ref": "frutos-activados"
+      }
+    },
+    {
+      "id": "acido-fitico",
+      "termino": "Ácido fítico",
+      "aliases": [
+        "fitatos"
+      ],
+      "categoria": "ingrediente",
+      "definicion": "Antinutriente presente en la cáscara de frutos secos y semillas que bloquea la absorción de minerales en el intestino e hincha la digestión."
+    },
+    {
+      "id": "terreno-biologico",
+      "termino": "Terreno biológico",
+      "aliases": [
+        "el terreno"
+      ],
+      "categoria": "concepto",
+      "definicion": "El estado interno del organismo (intestino, microbiota y regulación inmune) que influye en la manifestación de trastornos crónicos y autoinmunes.",
+      "verMas": {
+        "tipo": "etapa",
+        "ref": 1
+      }
+    },
+    {
+      "id": "microbiota",
+      "termino": "Microbiota",
+      "aliases": [
+        "microbioma",
+        "flora intestinal"
+      ],
+      "categoria": "concepto",
+      "definicion": "Comunidad de millones de microorganismos que habitan de forma benéfica en nuestro intestino, fundamental en la regulación inmune y neurológica."
+    },
+    {
+      "id": "permeabilidad-intestinal",
+      "termino": "Permeabilidad intestinal",
+      "aliases": [
+        "intestino permeable",
+        "leaky gut"
+      ],
+      "categoria": "concepto",
+      "definicion": "Condición donde las uniones estrechas del epitelio intestinal se abren, permitiendo que toxinas y patógenos pasen al torrente sanguíneo."
+    },
+    {
+      "id": "disbiosis",
+      "termino": "Disbiosis",
+      "aliases": [
+        "desequilibrio intestinal"
+      ],
+      "categoria": "concepto",
+      "definicion": "Desequilibrio microbiano de la flora intestinal donde predomina el crecimiento de microbios dañinos u oportunistas sobre los beneficiosos."
+    },
+    {
+      "id": "flora-oportunista",
+      "termino": "Flora oportunista",
+      "aliases": [
+        "microbios oportunistas"
+      ],
+      "categoria": "concepto",
+      "definicion": "Microorganismos que viven de forma normal en el intestino pero que, ante un desequilibrio o disbiosis, proliferan dañando la mucosa y liberando toxinas."
+    },
+    {
+      "id": "aplv",
+      "termino": "APLV",
+      "aliases": [
+        "alergia a la proteina de leche de vaca"
+      ],
+      "categoria": "concepto",
+      "definicion": "Siglas de 'Alergia a la Proteína de la Leche de Vaca'. Contraindicación absoluta para introducir lácteos, incluido el yogur de 24 horas."
+    },
+    {
+      "id": "reintroduccion",
+      "termino": "Reintroducción",
+      "aliases": [
+        "reintroducir alimentos"
+      ],
+      "categoria": "tecnica",
+      "definicion": "Proceso gradual de volver a incorporar alimentos que fueron excluidos del protocolo, evaluando la tolerancia individual por 48-72 horas."
+    },
+    {
+      "id": "kahm-yeast",
+      "termino": "Kahm yeast",
+      "aliases": [
+        "levadura de kahm"
+      ],
+      "categoria": "concepto",
+      "definicion": "Capa blanca lechosa no peligrosa que puede aparecer en la superficie del chucrut fermentado. No es moho, se retira con cuchara limpia."
+    },
+    {
+      "id": "sindrome-psico-intestinal",
+      "termino": "Síndrome Psico-Intestinal",
+      "aliases": [
+        "gaps"
+      ],
+      "categoria": "concepto",
+      "definicion": "Enfoque clínico que estudia la relación directa entre el estado biológico del intestino (microbiota y barrera) y el sistema neurológico y cerebral."
+    }
   ]
 };
