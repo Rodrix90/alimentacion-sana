@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStages();
   initSearch();
   initGlosario();
+  initSpecialPlans();
   initPWAInstall();
   initModal();
 });
@@ -1014,4 +1015,116 @@ function initGlosario() {
 
   // Initial render
   renderGlosario();
+}
+
+/**
+ * ==========================================================================
+ * PLANES ALIMENTICIOS ADICIONALES (SIBO, DESCENSO, MUSCULACION)
+ * ==========================================================================
+ */
+function initSpecialPlans() {
+  if (!DATA || !DATA.planesEspeciales) return;
+
+  // Initialize day grids for all plans
+  renderSpecialPlan("sibo", "grid-plan-sibo", "Plan Sibo");
+  renderSpecialPlan("descenso", "grid-plan-descenso", "Plan Descenso");
+  renderSpecialPlan("musculacion", "grid-plan-musculacion", "Plan Musculacion");
+}
+
+function renderSpecialPlan(planId, gridId, planName) {
+  const gridContainer = document.getElementById(gridId);
+  if (!gridContainer || !DATA.planesEspeciales[planId]) return;
+
+  const planData = DATA.planesEspeciales[planId];
+  gridContainer.innerHTML = "";
+
+  planData.dias.forEach(d => {
+    const dayBtn = document.createElement("button");
+    dayBtn.className = "day-card-btn";
+    dayBtn.innerHTML = `${d.dia} <span class="btn-subtitle">${planName}</span>`;
+    
+    // Check if this day is marked completed in localStorage
+    const storageKey = `special-${planId}-${d.dia}-completed`;
+    if (localStorage.getItem(storageKey) === "true") {
+      dayBtn.classList.add("completed");
+    }
+
+    dayBtn.addEventListener("click", () => {
+      openSpecialDayModal(d, planId, planName);
+    });
+    
+    gridContainer.appendChild(dayBtn);
+  });
+}
+
+function openSpecialDayModal(d, planId, planName) {
+  const storageKey = `special-${planId}-${d.dia}-completed`;
+  const isCompleted = localStorage.getItem(storageKey) === "true";
+  
+  const modalContent = `
+    <div class="modal-day-body">
+      <div class="modal-day-header-section">
+        <h2 class="modal-day-title">Menú - ${d.dia}</h2>
+        <p class="semana-desc">${planName}</p>
+        
+        <button id="special-day-complete-toggle" class="modal-day-completed-btn">
+          <input type="checkbox" class="shopping-checkbox" id="modal-special-day-check" ${isCompleted ? "checked" : ""}>
+          <label class="shopping-label" for="modal-special-day-check">Marcar como completado</label>
+        </button>
+      </div>
+
+      <div class="modal-meal-box">
+        <h4>🍳 Desayuno</h4>
+        <p class="meal-prep" style="font-size: 1rem; line-height: 1.5; color: var(--text-primary);">${d.desayuno}</p>
+      </div>
+
+      <div class="modal-meal-box">
+        <h4>🍲 Almuerzo</h4>
+        <p class="meal-prep" style="font-size: 1rem; line-height: 1.5; color: var(--text-primary);">${d.almuerzo}</p>
+      </div>
+
+      ${d.merienda ? `
+      <div class="modal-meal-box">
+        <h4>🍰 Merienda</h4>
+        <p class="meal-prep" style="font-size: 1rem; line-height: 1.5; color: var(--text-primary);">${d.merienda}</p>
+      </div>
+      ` : ""}
+
+      <div class="modal-meal-box">
+        <h4>🍽️ Cena</h4>
+        <p class="meal-prep" style="font-size: 1rem; line-height: 1.5; color: var(--text-primary);">${d.cena}</p>
+      </div>
+    </div>
+  `;
+
+  showModal(`${planName} - ${d.dia}`, modalContent);
+
+  // Hook completed toggler
+  const checkToggle = document.getElementById("special-day-complete-toggle");
+  const checkInput = document.getElementById("modal-special-day-check");
+  
+  const handleToggle = (e) => {
+    e.preventDefault();
+    const currentVal = localStorage.getItem(storageKey) === "true";
+    const newVal = !currentVal;
+    localStorage.setItem(storageKey, newVal);
+    checkInput.checked = newVal;
+    
+    // Update grid cell styling
+    const grids = ["grid-plan-sibo", "grid-plan-descenso", "grid-plan-musculacion"];
+    grids.forEach(gId => {
+      const grid = document.getElementById(gId);
+      if (grid) {
+        const buttons = grid.querySelectorAll(".day-card-btn");
+        buttons.forEach(btn => {
+          if (btn.textContent.includes(d.dia)) {
+            if (newVal) btn.classList.add("completed");
+            else btn.classList.remove("completed");
+          }
+        });
+      }
+    });
+  };
+
+  if (checkToggle) checkToggle.addEventListener("click", handleToggle);
 }

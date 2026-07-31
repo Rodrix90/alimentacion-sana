@@ -32,6 +32,7 @@
         <button class="nav-btn active" data-tab="tab-reinicio">Reinicio 21 Días</button>
         <button class="nav-btn" data-tab="tab-habitos">Hábitos Alimenticios</button>
         <button class="nav-btn" data-tab="tab-glosario">Glosario</button>
+        <button class="nav-btn" data-tab="tab-planes">Otros Planes</button>
       </nav>
       <div class="header-actions">
         <button id="install-btn" class="install-btn" style="display: none;">Instalar App</button>
@@ -265,6 +266,86 @@
       <div class="food-results-grid" id="glosario-lista"></div>
     </section>
 
+    <!-- ================= PESTAÑA: OTROS PLANES ================= -->
+    <section id="tab-planes" class="tab-content">
+      <div class="intro-box">
+        <h2>Planes Alimenticios Adicionales</h2>
+        <p>Explora guías de alimentación estructuradas y diseñadas para objetivos específicos de salud, digestión y acondicionamiento físico.</p>
+      </div>
+
+      <div class="sub-nav-container">
+        <div class="sub-nav">
+          <button class="sub-nav-btn active" data-subtab="subtab-sibo">Plan Sibo</button>
+          <button class="sub-nav-btn" data-subtab="subtab-descenso">Plan Descenso</button>
+          <button class="sub-nav-btn" data-subtab="subtab-musculacion">Plan Musculacion</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PLAN SIBO -->
+      <div id="subtab-sibo" class="subtab-content active">
+        <div class="intro-box" style="border-left-color: var(--color-accent); margin-bottom: var(--space-md);">
+          <h3>Plan de Alimentación para combatir el SIBO</h3>
+          <p>La dieta Low FODMAP (baja en carbohidratos fermentables) busca eliminar temporalmente los alimentos que las bacterias fermentan y causan hinchazón y malestar general.</p>
+        </div>
+
+        <!-- SIBO Rules Accordion -->
+        <div class="principles-container" style="margin-bottom: var(--space-md);">
+          <div class="principle-card">
+            <div class="principle-num">🛡️</div>
+            <div class="principle-text">
+              <h3>Reglas de Oro del Plan SIBO</h3>
+              <ul class="stage-foods-list" style="margin-top: var(--space-xs);">
+                <li><strong>Prohibidos:</strong> Ajo, cebolla (incluido polvo o caldos en cubo), trigo (blanco o integral), legumbres (lentejas, garbanzos, porotos, soja) y manzanas y peras.</li>
+                <li><strong>Lácteos permitidos:</strong> Solo deslactosados (leche/yogur sin lactosa) o quesos de pasta dura (pategrás, sardo, parmesano, provolone).</li>
+                <li><strong>Reemplazos seguros:</strong> Arroz, avena, maíz, quinoa, carnes magras, huevos y verduras de baja fermentación (zanahoria, zucchini, zapallo, tomate, rúcula, lechuga).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-num">🧂</div>
+            <div class="principle-text">
+              <h3>Notas sobre Sabor y Condimentos</h3>
+              <ul class="stage-foods-list" style="margin-top: var(--space-xs);">
+                <li><strong>Hierbas aromáticas (secas o frescas):</strong> Orégano, tomillo, romero, perejil, albahaca.</li>
+                <li><strong>Especias seguras:</strong> Comino, pimentón dulce o ahumado, sal, pimienta negra (moderado).</li>
+                <li><strong>Ácidos y aceites:</strong> Vinagre de alcohol/manzana, jugo de limón, aceite de oliva virgen extra.</li>
+                <li><strong>Cebollín de verdeo:</strong> Únicamente la parte verde del tallo (la blanca es alta en FODMAPs).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="days-grid" id="grid-plan-sibo">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PLAN DESCENSO -->
+      <div id="subtab-descenso" class="subtab-content">
+        <div class="intro-box" style="border-left-color: var(--color-primary); margin-bottom: var(--space-md);">
+          <h3>Plan Descenso</h3>
+          <p>Plan metabólico enfocado en desinflamar el organismo, regular porciones y mejorar la flexibilidad metabólica a través de alimentos densos en nutrientes.</p>
+        </div>
+
+        <div class="days-grid" id="grid-plan-descenso">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PLAN MUSCULACION -->
+      <div id="subtab-musculacion" class="subtab-content">
+        <div class="intro-box" style="border-left-color: var(--color-accent-dark); margin-bottom: var(--space-md);">
+          <h3>Plan Musculacion</h3>
+          <p>Plan nutricional con densidad proteica y calórica suficiente para acompañar los entrenamientos de fuerza y favorecer la síntesis de tejido muscular.</p>
+        </div>
+
+        <div class="days-grid" id="grid-plan-musculacion">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Reusable Modal (for detailed day cards & recipes) -->
@@ -293,6 +374,10 @@
     <button class="mobile-nav-btn" data-tab="tab-glosario">
       <span class="nav-icon">📖</span>
       <span class="nav-text">Glosario</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="tab-planes">
+      <span class="nav-icon">📋</span>
+      <span class="nav-text">Planes</span>
     </button>
   </nav>
 

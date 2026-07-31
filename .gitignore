@@ -4,6 +4,7 @@
 !manifest.json
 pdf_survey.txt
 verified_terms.txt
+extracted_docs.txt
 
 # OS metadata
 .DS_Store

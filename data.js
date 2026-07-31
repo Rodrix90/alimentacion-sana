@@ -1775,5 +1775,183 @@ const DATA = {
       "categoria": "concepto",
       "definicion": "Enfoque clínico que estudia la relación directa entre el estado biológico del intestino (microbiota y barrera) y el sistema neurológico y cerebral."
     }
-  ]
+  ],
+  "planesEspeciales": {
+    "sibo": {
+      "titulo": "Plan Sibo",
+      "descripcion": "Plan diseñado para combatir el Sobrecrecimiento Bacteriano en el Intestino Delgado (SIBO) mediante la dieta Low FODMAP, reduciendo la fermentación de carbohidratos.",
+      "dias": [
+        {
+          "dia": "Lunes",
+          "desayuno": "Café o té con leche deslactosada + 3 galletas de arroz con queso duro (tipo pategrás).",
+          "almuerzo": "Pechuga de pollo a la plancha + puré mixto de zanahoria y calabaza (sin leche normal).",
+          "merienda": "Té o infusión + 2 huevos revueltos solos.",
+          "cena": "Bife magro (cuadril/nalga) + arroz blanco + rodajas de tomate (sin ajo)."
+        },
+        {
+          "dia": "Martes",
+          "desayuno": "Leche deslactosada con 3 cucharadas de avena y media banana en rodajas.",
+          "almuerzo": "Filet de pescado (merluza) al horno + papas al natural y chauchas.",
+          "merienda": "Té o infusión + 3 galletas de arroz con mermelada de frutilla.",
+          "cena": "Carne de cerdo magra + ensalada de rúcula y zanahoria rallada con aceite de oliva."
+        },
+        {
+          "dia": "Miércoles",
+          "desayuno": "Café o té con leche deslactosada + 2 tostadas de pan sin gluten (o de arroz) con queso duro.",
+          "almuerzo": "Wok de pollo en tiritas con zucchini, zanahoria y morrón rojo (¡sin cebolla!).",
+          "merienda": "Yogur deslactosado (sin frutas agregadas).",
+          "cena": "Omelette de 2 huevos con rodajas de tomate + porción chica de arroz."
+        },
+        {
+          "dia": "Jueves",
+          "desayuno": "Infusión + 2 galletas de maíz (tipo Tita) con fetas de jamón cocido natural.",
+          "almuerzo": "Carne asada magra al plato + ensalada de tomate y pepino (sin piel).",
+          "merienda": "Leche deslactosada con avena.",
+          "cena": "Pollo al horno (condimentado con orégano y sal, sin ajo) + calabaza asada."
+        },
+        {
+          "dia": "Viernes",
+          "desayuno": "Café o té con leche deslactosada + 3 galletas de arroz con queso duro.",
+          "almuerzo": "Lata de atún al natural + ensalada de arroz, zanahoria y huevo duro.",
+          "merienda": "Té o infusión + nueces (máximo 10 mitades).",
+          "cena": "Hamburguesas caseras de carne magra al plato (amasadas sin cebolla) + puré de papas."
+        },
+        {
+          "dia": "Sábado",
+          "desayuno": "Infusión + 2 tostadas de pan sin gluten con jamón y queso pategrás.",
+          "almuerzo": "Bife de pollo a la plancha + fideos de arroz (o de maíz) con un chorrito de aceite de oliva.",
+          "merienda": "1 naranja fresca o 1 kiwi.",
+          "cena": "Pescado al horno + zucchini asado y rodajas de tomate."
+        },
+        {
+          "dia": "Domingo",
+          "desayuno": "Huevos revueltos + 2 galletas de arroz y una infusión.",
+          "almuerzo": "Asado magro (vacío o pollo) + ensalada de hojas verdes y tomate.",
+          "merienda": "Yogur deslactosado.",
+          "cena": "Sopa casera de zapallo, zanahoria y pollo (hervido natural, sin caldos comerciales) + 1 porción de carne."
+        }
+      ],
+      "reglasOro": [
+        "Prohibidos terminantemente: Ajo, cebolla (ni siquiera en polvo o caldos en cubo comerciales), trigo (harinas blancas o integrales), legumbres (lentejas, garbanzos, porotos, soja) y ciertas frutas muy fermentables como manzanas y peras.",
+        "Lácteos: Solo se permiten opciones deslactosadas (leche o yogur sin lactosa) o quesos de pasta dura (pategrás, sardo, parmesano, provolone), ya que la lactosa es un carbohidrato fermentable que alimenta a las bacterias.",
+        "Reemplazos seguros: Arroz, avena, maíz, quinoa, carnes magras (vaca, pollo, cerdo, pescado), huevos y verduras específicas con bajo nivel de fermentación (zanahoria, zucchini, zapallo, tomate, rúcula, lechuga)."
+      ],
+      "condimentos": [
+        "Hierbas aromáticas (secas o frescas): Orégano, tomillo, romero, perejil, albahaca.",
+        "Especias seguras: Comino, pimentón dulce o ahumado, sal, pimienta negra en cantidades moderadas.",
+        "Ácidos y aceites: Vinagre de alcohol, vinagre de manzana, jugo de limón exprimido y aceite de oliva virgen extra.",
+        "Cebollín de verdeo: Únicamente la parte verde del tallo (la parte blanca es alta en FODMAPs y fermenta)."
+      ]
+    },
+    "descenso": {
+      "titulo": "Plan Descenso",
+      "descripcion": "Plan metabólico orientado al descenso de peso corporal, disminución de la inflamación y reordenamiento de porciones.",
+      "dias": [
+        {
+          "dia": "Lunes",
+          "desayuno": "Mate o té sin azúcar + 2 tostadas de pan integral con queso untable descremado.",
+          "almuerzo": "Pechuga de pollo a la plancha con abundante ensalada de tomate, lechuga y zanahoria rallada. Aliño de aceite de oliva.",
+          "merienda": "Yogur descremado natural o de vainilla + un puñadito de nueces peladas.",
+          "cena": "Filet de pescado (merluza o similar) al horno con vegetales asados (zapallito, cebolla, morrón)."
+        },
+        {
+          "dia": "Martes",
+          "desayuno": "Café con leche descremada + 1 rebanada de pan integral con un huevo revuelto.",
+          "almuerzo": "Wok de carne magra en tiritas con vegetales (cebolla, zucchini, morrón). Sin fideos ni arroz.",
+          "merienda": "1 manzana o pera fresca + un puñadito de almendras.",
+          "cena": "Ensalada de lentejas, tomate, zanahoria rallada y huevo duro. Aliño de aceite de oliva."
+        },
+        {
+          "dia": "Miércoles",
+          "desayuno": "Mate o té sin azúcar + yogur descremado con 2 cucharadas soperas de avena tradicional.",
+          "almuerzo": "Bife magro (nalga o cuadril) a la plancha con ensalada de rúcula y tomate.",
+          "merienda": "2 tostadas integrales con queso por salut descremado.",
+          "cena": "Tarta de zapallitos o acelga (solo con la masa de abajo, sin tapa superior) acompañada de ensalada verde."
+        },
+        {
+          "dia": "Jueves",
+          "desayuno": "Café con leche descremada + 2 tostadas integrales con mermelada sin azúcar.",
+          "almuerzo": "Pollo al horno (sin piel) con una porción de calabaza al horno.",
+          "merienda": "Mate o té + rollitos de jamón cocido natural y queso magro.",
+          "cena": "Omelette de 2 huevos (o 1 huevo y 1 clara) con tomate y orégano + ensalada de hojas verdes."
+        },
+        {
+          "dia": "Viernes",
+          "desayuno": "Mate o té sin azúcar + 2 tostadas integrales con queso untable descremado.",
+          "almuerzo": "Hamburguesa casera de carne magra al plato con ensalada de zanahoria, remolacha y huevo duro.",
+          "merienda": "1 yogur descremado + 1 fruta de estación.",
+          "cena": "Salteado de pollo con brócoli, morrón y cebolla. Un chorrito de aceite de oliva en crudo."
+        },
+        {
+          "dia": "Sábado",
+          "desayuno": "Infusión sin azúcar + 2 tostadas de pan integral con huevo duro en rodajas.",
+          "almuerzo": "Churrasco de carne magra con una porción moderada de puré de calabaza.",
+          "merienda": "Mate o té + 1 porción pequeña de queso por salut descremado.",
+          "cena": "Berenjenas a la napolitana (al horno, con salsa de tomate natural y queso descremado) + ensalada."
+        },
+        {
+          "dia": "Domingo",
+          "desayuno": "Café con leche descremada + 2 tostadas integrales con queso untable.",
+          "almuerzo": "Asado (cortes magros como vacío desgrasado o pechuga de pollo) con abundante ensalada mixta (lechuga, tomate, cebolla).",
+          "merienda": "1 fruta a elección + puñado de frutos secos (nueces o almendras).",
+          "cena": "Sopa casera de verduras + 1 filete de pollo o pescado con ensalada."
+        }
+      ]
+    },
+    "musculacion": {
+      "titulo": "Plan Musculacion",
+      "descripcion": "Plan de alimentación enfocado en la ganancia de masa muscular magra, con una densidad proteica y calórica adecuada.",
+      "dias": [
+        {
+          "dia": "Lunes",
+          "desayuno": "Café o té con leche + 3 tostadas de pan integral con queso untable y 2 huevos revueltos.",
+          "almuerzo": "Pechuga de pollo a la plancha + porción abundante de arroz integral + ensalada de tomate y zanahoria.",
+          "merienda": "Yogur entero con un puñado de avena y una banana cortada.",
+          "cena": "Bife magro (cuadril o nalga) + 1 papa mediana al horno con cáscara + brócoli o chauchas."
+        },
+        {
+          "dia": "Martes",
+          "desayuno": "Licuado de banana con leche + 2 tostadas de pan integral con fetas de jamón cocido y queso.",
+          "almuerzo": "Fideos de trigo candeal con salsa fileto casera y carne picada magra.",
+          "merienda": "Café o té con leche + un sándwich en pan integral de queso por salut.",
+          "cena": "Filet de pescado (merluza o atún) + puré de batata + ensalada verde."
+        },
+        {
+          "dia": "Miércoles",
+          "desayuno": "Yogur entero con cereales sin azúcar y 1 fruta de estación cortada.",
+          "almuerzo": "Milanesa de carne o pollo (al horno) + ensalada de lentejas, tomate y cebolla.",
+          "merienda": "Leche chocolatada + 2 tostadas integrales con queso untable y mermelada.",
+          "cena": "Cerdo magro (carré o solomillo) + porción de fideos o arroz + ensalada mixta."
+        },
+        {
+          "dia": "Jueves",
+          "desayuno": "Café o té con leche + 2 huevos revueltos con 2 rebanadas de pan integral.",
+          "almuerzo": "Tarta casera de pollo y morrón (con masa tradicional) + ensalada de hojas verdes.",
+          "merienda": "Yogur entero + un puñado generoso de nueces o almendras.",
+          "cena": "Omelette de 3 claras y 1 yema relleno con jamón y queso + rodajas de tomate + 1 rebanada de pan."
+        },
+        {
+          "dia": "Viernes",
+          "desayuno": "Tazón de leche caliente con 3 cucharadas de avena (porridge) y un toque de miel.",
+          "almuerzo": "Bife de chorizo magro o asado + papas al natural provenzal (ajo y perejil).",
+          "merienda": "Café o té con leche + un tostado casero de jamón y queso en pan integral.",
+          "cena": "Pechuga de pollo cortada en tiritas salteada con vegetales y fideos tirabuzón."
+        },
+        {
+          "dia": "Sábado",
+          "desayuno": "Café o té con leche + 3 tostadas integrales con queso untable y 2 huevos a la plancha.",
+          "almuerzo": "Carne asada (cortes a elección) + ensalada de papa, huevo duro y mayonesa aligerada.",
+          "merienda": "Licuado de frutas al agua o con leche + 3 galletas de arroz con fetas de queso.",
+          "cena": "Pizza casera (preferentemente de masa no muy gruesa y queso magro) + porción moderada."
+        },
+        {
+          "dia": "Domingo",
+          "desayuno": "Panqueques de avena (avena, leche y huevo licuados y a la sartén) con miel o mermelada.",
+          "almuerzo": "Pastas caseras o rellenas (ravioles de pollo/verdura) con salsa de tomate y trozos de carne.",
+          "merienda": "Yogur entero + 1 fruta a elección.",
+          "cena": "Ensalada completa: arroz, atún entero, huevo duro, tomate, arvejas y un chorrito de aceite."
+        }
+      ]
+    }
+  }
 };
